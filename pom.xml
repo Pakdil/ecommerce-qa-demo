@@ -4,6 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot Parent (provides dependency management and plugins) -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>3.2.4</version>
+    </parent>
+
+
     <groupId>com.ahmet</groupId>
     <artifactId>ecommerce-qa-demo</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -16,6 +24,18 @@
 
 
     <dependencies>
+
+        <!-- Spring Boot Web Starter (REST APIs, Controllers, etc.) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Data JPA Starter (ORM, Repository support) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
         <dependency>
@@ -39,6 +59,13 @@
             <version>8.0.33</version>
         </dependency>
 
+        <!-- Spring Boot Starter Test (JUnit, AssertJ, Mockito, etc.) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
 
         <dependency>
             <groupId>org.springframework.data</groupId>
@@ -46,9 +73,17 @@
         </dependency>
 
 
-
-
-
     </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven Plugin (used to package and run Spring Boot apps) -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
 
 </project>
